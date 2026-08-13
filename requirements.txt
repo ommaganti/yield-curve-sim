@@ -1,0 +1,10 @@
+# Core analytics (needed for `python main.py` and the pytest suite)
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+pandas>=2.2
+pytest>=8.0
+
+# Interactive dashboard + HTML report (app.py, report.py, dashboard.py)
+plotly>=6.0
+streamlit>=1.40
