@@ -65,7 +65,7 @@ def _calibrate():
     try:
         import data
         import pca_fit
-        hist = data.load_history(range(2019, 2026))
+        hist = data.load_history(data.default_years())
         model = pca_fit.fit(hist)
         shocks.calibrate(model)
         return hist, model

@@ -44,9 +44,11 @@ def _orient(loading, target):
     return loading if np.dot(loading, target) >= 0 else -loading
 
 
-def fit(history=None, years=range(2019, 2026), n_factors=3) -> PCAModel:
+def fit(history=None, years=None, n_factors=3) -> PCAModel:
     if history is None:
-        history = data.load_history(years)
+        # Resolved here, not in the signature: a default argument is evaluated
+        # once at import, which would pin the window to the year of first import.
+        history = data.load_history(years if years is not None else data.default_years())
     tenors = data.STD_TENORS
     changes = data.curve_change_panel(history, tenors)  # (n_days, n_tenors) bp
 

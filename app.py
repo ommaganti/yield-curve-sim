@@ -81,7 +81,7 @@ def get_calibration():
     try:
         import data
         import pca_fit
-        history = data.load_history(range(2019, 2026))
+        history = data.load_history(data.default_years())
         model = pca_fit.fit(history)
         return {
             "tenors": model.tenors,

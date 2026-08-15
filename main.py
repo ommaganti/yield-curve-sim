@@ -292,7 +292,7 @@ def main():
     history = None
     pca_model = None
     try:
-        history = data.load_history(range(2019, 2026))
+        history = data.load_history(data.default_years())
         pca_model = pca_fit.fit(history)
         shocks.calibrate(pca_model)
         print("=" * 60)

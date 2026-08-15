@@ -1,9 +1,10 @@
 # Yield-Curve Deformation Simulator & Fixed-Income Risk Engine
 
 A Python toolkit for simulating non-parallel yield-curve moves and measuring
-their impact on bond portfolios. The factor model is **calibrated on 7 years of
-real U.S. Treasury data**, and the Value-at-Risk output is **backtested against
-realized history** with the Kupiec test and the Basel traffic-light framework.
+their impact on bond portfolios. The factor model is **calibrated on a rolling
+window of real U.S. Treasury data** (2019 → present, refreshed on every run),
+and the Value-at-Risk output is **backtested against realized history** with the
+Kupiec test and the Basel traffic-light framework.
 
 Built to go beyond "plot some curves": it reproduces the analytics a rates desk
 actually uses — duration/DV01/convexity, key-rate durations, PCA factor shocks,
@@ -14,9 +15,9 @@ VaR/ES, and model validation.
 
 ## Highlights
 
-- **Empirically-calibrated PCA factor model.** Principal components fit on 1,749
-  daily Treasury curve changes (2019–2025). The first three factors —
-  level / slope / curvature — explain **96.1%** of curve variance, matching the
+- **Empirically-calibrated PCA factor model.** Principal components fit on ~1,900
+  daily Treasury curve changes (2019 → present). The first three factors —
+  level / slope / curvature — explain **~96%** of curve variance, matching the
   fixed-income literature.
 - **VaR that passes its backtest.** 95% 1-day VaR realizes a 4.75% exception rate
   (target 5%, Kupiec p = 0.62); 99% VaR lands in the **GREEN** Basel zone.
@@ -25,13 +26,17 @@ VaR/ES, and model validation.
 - **Validated analytics.** 16-test `pytest` suite covering pricing, duration
   identities, convexity, fly neutrality, and VaR scaling.
 
-## Empirical PCA (fit on 2019–2025 Treasury history)
+## Empirical PCA
+
+The calibration window is rolling — it runs from 2019 through the current year,
+so these figures refresh as new data lands. Representative output (window
+2019-01-02 → 2026-08-14, n = 1,905):
 
 ```
 factor            vol bp/d  vol bp/y    var%    cum%
-PC1 (level)          15.43     244.9   80.1%   80.1%
-PC2 (slope)           5.84      92.7   11.5%   91.6%
-PC3 (curvature)       3.69      58.5    4.6%   96.1%
+PC1 (level)          15.14     240.4   80.2%   80.2%
+PC2 (slope)           5.72      90.7   11.4%   91.7%
+PC3 (curvature)       3.58      56.9    4.5%   96.2%
 ```
 
 PC1 loads positive at every tenor (a rate level shift); PC2 flips sign around the
@@ -39,7 +44,10 @@ PC1 loads positive at every tenor (a rate level shift); PC2 flips sign around th
 hand-tuned assumptions — every downstream shock, scenario, and VaR number is
 driven by the fitted factors.
 
-## VaR backtest (realized P&L vs model VaR, 1,749 days)
+## VaR backtest (realized P&L vs model VaR)
+
+Run over the same rolling window; the figures below are from the 1,749-day
+window as of 2025 year-end and will drift as history extends.
 
 | Portfolio | Conf. | VaR (loss) | Exceptions | Expected | Kupiec p | Basel |
 |-----------|-------|-----------:|-----------:|---------:|---------:|:-----:|

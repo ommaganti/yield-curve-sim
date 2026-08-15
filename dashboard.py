@@ -27,7 +27,7 @@ def _calibrate():
     try:
         import data
         import pca_fit
-        model = pca_fit.fit(data.load_history(range(2019, 2026)))
+        model = pca_fit.fit(data.load_history(data.default_years()))
         shocks.calibrate(model)
         return model.date_start, model.date_end, model.n_obs
     except Exception:

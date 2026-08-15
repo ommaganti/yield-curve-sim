@@ -12,6 +12,7 @@ toolkit calibrate on real history instead of hand-tuned numbers.
 
 from __future__ import annotations
 
+import datetime as _dt
 import ssl
 import urllib.request
 from pathlib import Path
@@ -21,6 +22,18 @@ import pandas as pd
 
 CACHE = Path(__file__).parent / "data_cache"
 CACHE.mkdir(exist_ok=True)
+
+# First year of history to calibrate on.
+START_YEAR = 2019
+
+
+def default_years() -> range:
+    """Calibration window: START_YEAR through the current year, inclusive.
+
+    Computed at call time rather than hardcoded so the toolkit keeps picking up
+    the current year's data instead of silently going stale each January.
+    """
+    return range(START_YEAR, _dt.date.today().year + 1)
 
 # Treasury CSV column label -> tenor in years
 TENOR_MAP = {
